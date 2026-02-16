@@ -5,9 +5,11 @@ import org.apache.camel.Exchange;
 import org.apache.camel.builder.RouteBuilder;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpMethod;
+import org.springframework.stereotype.Component;
 
 import static com.trx.price_sentinel.infrastructure.camel.route.ProcessadorRoute.PROCESSADOR;
 
+@Component
 public class PrecoCollectorRoute extends RouteBuilder {
 
   @Autowired
