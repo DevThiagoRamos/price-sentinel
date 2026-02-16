@@ -60,7 +60,6 @@ docker-compose ps
 
 You should see three containers running. If you see any that aren't "Up", wait a few seconds and try again.ce-sentinel-kafka-1            Up
 price-sentinel-price-sentinel-1   Up
-```
 
 ## 📊 Monitoring & Verification
 
@@ -68,19 +67,7 @@ price-sentinel-price-sentinel-1   Up
 
 ```bash
 curl http://localhost:8080/actuator/health
-```� Using the Application
-
-### Check if it's healthy
-
-Let's make sure the application is running correctly:
-
-```bash
-curl http://localhost:8080/actuator/health
 ```
-
-You should get a response like `{"status":"UP"}`. If that works, you're good to go!
-
-### Watch the action in real-time
 
 Want to see what's happening? Check the logs:
 
@@ -116,7 +103,6 @@ SELECT * FROM PRODUCT_PRICES ORDER BY DATA_HORA DESC;
 ### Monitor Kafka messages (optional)
 
 If you want to see the price alerts being sent to Kafka
-```
 
 ## 🔄 Data Flow
 
@@ -152,52 +138,11 @@ docker-compose down
 
 # Stop and remove all data
 docker-compose down -v
-```
-
-## 📁 Project Structure
-
-```
-price-sentinel/
-├── src/
-│   ├── main/
-│   │   ├── java/com/trx/price_sentinel/
-│   │   │   ├── application/
-│   │   │   │   └── usercase/
-│   │   │   │       └── ProcessarPrecoUseCase.java
-│   │   │   ├── domain/
-│   │   │   │   ├── model/
-│   │   │   │   │   ├── ProductPrice.java
-│   │ When You're Done
 
 Stop the application (but keep your data):
 
 ```bash
 docker-compose down
-```
-
-Or if you want to clean everything and start fresh:
-
-```bashture/
-│   │   │       ├── camel/
-│   │   │       │   ├── processor/
-│   │   │       │   │   └── ProductPriceEnricherProcessor.java
-│   │   │       │   └── route/
-│   │   │       │       ├── PrecoCollectorRoute.java
-│   │   │       │       └── ProcessadorRoute.java
-│   │   │       ├── messaging/
-│   │   │       │   └── KafkaAlertaAdapter.java
-│   │   │       └── repository/
-│   │   │           ├── ProductPriceEntity.java
-│   │   │           ├── ProductPriceRepository.java
-│   │   │           └── HistoricoMemoriaAdapter.java
-│   │   └── resources/
-│   │       └── application.yaml
-│   └── test/
-├── docker-compose.yaml
-├── Dockerfile
-├── .dockerignore
-├── pom.xml
-└── README_EN.md
 ```
 
 ## ⚙️ Configuration
@@ -219,7 +164,7 @@ from("timer:buscarPreco?period=600000")  // period in milliseconds
 
 Edit [AnalisaPrecoService.java](src/main/java/com/trx/price_sentinel/domain/service/AnalisaPrecoService.java):
 
-```javWant to Customize?
+Want to Customize?
 
 The application is easy to tweak. Here are the main things you might want to change:
 
@@ -233,8 +178,7 @@ from("timer:buscarPreco?period=600000")  // 600000 milliseconds = 10 minutes
 
 Want it faster? Try:
 - `10000` = every 10 seconds (good for testing)
-- `🧰 What's Inside
-
+  
 The tech stack is pretty solid:
 
 - **Spring Boot 3.3.5**: The foundation
@@ -245,19 +189,6 @@ The tech stack is pretty solid:
 - **Hibernate & Spring Data JPA**: Database operations
 - **Java 17**: The language
 - **Maven**: Build tool) return TipoAlerta.QUEDA_SUSPEITA;  // Change -20 to something else
-```
-
-After any changes, rebuild and restart:
-
-```basSomething's not working?
-
-### The app won't connect to Kafka
-
-Check if Kafka is actually running:
-
-```bash
-docker-compose logs kafka
-```
 
 If it's stuck, restart it:
 
@@ -341,15 +272,3 @@ Right now, the app uses H2 (which is an embedded database), so it's really just 
 4. Add **distributed tracing** (Jaeger)
 5. Increase **replication factor** for Kafka topics
 6. Use **secrets management** (AWS Secrets Manager, HashiCorp Vault)
-
-## 📄 License
-
-This project is provided as-is for educational and development purposes.
-
-## 👨‍💻 Author
-
-Developed as a demonstration of Hexagonal Architecture with Spring Boot, Camel, and Kafka.
-
----
-
-**Last Updated**: February 2026
