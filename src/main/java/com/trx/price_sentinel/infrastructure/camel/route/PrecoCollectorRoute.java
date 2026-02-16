@@ -17,7 +17,7 @@ public class PrecoCollectorRoute extends RouteBuilder {
 
   @Override
   public void configure() throws Exception {
-        from("timer:buscarPreco?period=60000")
+        from("timer:buscarPreco?period=600000")
             .setHeader(Exchange.HTTP_METHOD, constant(HttpMethod.GET))
             .to("https://fakestoreapi.com/products")
             .unmarshal().json()

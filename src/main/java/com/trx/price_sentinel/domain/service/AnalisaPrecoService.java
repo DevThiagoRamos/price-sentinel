@@ -11,7 +11,7 @@ public class AnalisaPrecoService {
     if (anterior == 0) return TipoAlerta.NORMAL;
     double variacao = ((atual - anterior)/ anterior) * 100;
     if (variacao > 15) return TipoAlerta.AUMENTO_ABUSIVO;
-    if (variacao < -20) return TipoAlerta.QUERDA_SUSPEITA;
+    if (variacao < -20) return TipoAlerta.QUEDA_SUSPEITA;
 
     return TipoAlerta.NORMAL;
   }
